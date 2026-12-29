@@ -131,7 +131,9 @@ keystore.properties
 # Outputs live outside the project — ~/Desktop/games/game-artifacts/<game>/. Listed anyway, so that a
 # tool pointed at the old place by accident cannot quietly put nine hundred megabytes back.
 /Build/
-/docs/
+/docs/*
+!/docs/REPOSITORIES.md
+!/docs/publishing/
 /game-builds/
 
 __pycache__/
