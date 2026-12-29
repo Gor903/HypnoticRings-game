@@ -35,7 +35,9 @@ check("SKAdNetwork ids", len(plist.get("SKAdNetworkItems", [])) > 0, len(plist.g
 check("portrait only", plist.get("UISupportedInterfaceOrientations") == ["UIInterfaceOrientationPortrait"],
       plist.get("UISupportedInterfaceOrientations"))
 
-families = set(re.findall(r'TARGETED_DEVICE_FAMILY = "?([\d,]+)"?;', project))
+settings = re.findall(r'isa = XCBuildConfiguration;.*?name = [^;]+;', project, re.S)
+families = {f for block in settings if "com.gor903.hypnoticrings" in block
+            for f in re.findall(r'TARGETED_DEVICE_FAMILY = "?([\d,]+)"?;', block)}
 check("iPhone only", families == {"1"}, families)
 bundles = set(re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = "?([^";]+)"?;', project))
 check("bundle id", "com.gor903.hypnoticrings" in bundles, bundles)

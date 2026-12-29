@@ -4,6 +4,9 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
+#if UNITY_IOS
+using UnityEditor.iOS.Xcode;
+#endif
 
 namespace HR.Editor
 {
@@ -11,6 +14,7 @@ namespace HR.Editor
     {
         const string Tag = "[HypnoticRings]";
         const string FolderName = "ios";
+        const string EnvBuildNumber = "HYPNOTICRINGS_IOS_BUILD";
 
         public static string OutputDirectory => Path.Combine(ReleaseSettings.OutputDirectory, FolderName);
 
@@ -33,6 +37,9 @@ namespace HR.Editor
             EditorUserBuildSettings.development = false;
             EditorUserBuildSettings.allowDebugging = false;
             EditorUserBuildSettings.connectProfiler = false;
+
+            string number = Environment.GetEnvironmentVariable(EnvBuildNumber);
+            if (!string.IsNullOrEmpty(number)) PlayerSettings.iOS.buildNumber = number;
 
             ApplyIcons();
             AssetDatabase.SaveAssets();
@@ -86,7 +93,22 @@ namespace HR.Editor
 
             bool ok = report.summary.result == BuildResult.Succeeded;
             Debug.Log($"{Tag} iOS export {report.summary.result}, {report.summary.totalErrors} error(s): {OutputDirectory}");
-            return ok;
+            return ok && DeclareEncryption(OutputDirectory);
+        }
+
+        static bool DeclareEncryption(string output)
+        {
+#if UNITY_IOS
+            string path = Path.Combine(output, "Info.plist");
+            var plist = new PlistDocument();
+            plist.ReadFromFile(path);
+            plist.root.SetBoolean("ITSAppUsesNonExemptEncryption", false);
+            plist.WriteToFile(path);
+            return true;
+#else
+            Debug.LogError($"{Tag} launch Unity with -buildTarget iOS");
+            return false;
+#endif
         }
     }
 }
