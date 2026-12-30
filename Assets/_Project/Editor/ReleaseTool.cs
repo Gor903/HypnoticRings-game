@@ -98,6 +98,7 @@ namespace HR.Editor
             var background = AssetDatabase.LoadAssetAtPath<Texture2D>(ReleaseSettings.AdaptiveBackgroundPath);
             if (foreground == null || background == null) return;
 
+#if UNITY_ANDROID
             PlatformIconKind kind = UnityEditor.Android.AndroidPlatformIconKind.Adaptive;
             PlatformIcon[] adaptive = PlayerSettings.GetPlatformIcons(target, kind);
 
@@ -105,6 +106,7 @@ namespace HR.Editor
                 icon.SetTextures(background, foreground);
 
             PlayerSettings.SetPlatformIcons(target, kind, adaptive);
+#endif
         }
 
         public static List<string> Verify()
@@ -259,6 +261,7 @@ namespace HR.Editor
 
         static IEnumerable<string> VerifyIcons(UnityEditor.Build.NamedBuildTarget target)
         {
+#if UNITY_ANDROID
             PlatformIconKind kind = UnityEditor.Android.AndroidPlatformIconKind.Adaptive;
             PlatformIcon[] adaptive = PlayerSettings.GetPlatformIcons(target, kind);
 
@@ -266,6 +269,7 @@ namespace HR.Editor
                 yield return "No adaptive icon slots were returned; the Android module may be missing.";
             else if (adaptive.Any(i => i.GetTextures().All(t => t == null)))
                 yield return "An adaptive icon layer is empty; the build would ship Unity's default icon.";
+#endif
 
             foreach (string path in new[]
                      {
