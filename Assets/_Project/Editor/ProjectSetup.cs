@@ -60,7 +60,7 @@ namespace HR.Editor
 
             string iosId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.iOS);
             Expect(iosId == ApplicationId, $"the iOS bundle id is '{iosId}'");
-            Expect(PlayerSettings.iOS.targetDevice == iOSTargetDevice.iPhoneOnly,
+            Expect(PlayerSettings.iOS.targetDevice == iOSTargetDevice.iPhoneAndiPad,
                    $"the iOS target device is {PlayerSettings.iOS.targetDevice}");
 
             Expect(PlayerSettings.defaultInterfaceOrientation == UIOrientation.Portrait,
@@ -179,7 +179,9 @@ namespace HR.Editor
             PlayerSettings.bundleVersion = VersionName;
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, ApplicationId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, ApplicationId);
-            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
+            // Portrait only on iPad is accepted only for a full screen app
+            PlayerSettings.iOS.requiresFullScreen = true;
 
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToPortrait = true;
