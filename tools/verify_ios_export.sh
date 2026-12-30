@@ -38,7 +38,7 @@ check("portrait only", plist.get("UISupportedInterfaceOrientations") == ["UIInte
 settings = re.findall(r'isa = XCBuildConfiguration;.*?name = [^;]+;', project, re.S)
 families = {f for block in settings if "com.gor903.hypnoticrings" in block
             for f in re.findall(r'TARGETED_DEVICE_FAMILY = "?([\d,]+)"?;', block)}
-check("iPhone only", families == {"1"}, families)
+check("iPhone and iPad", families == {"1,2"}, families)
 bundles = set(re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = "?([^";]+)"?;', project))
 check("bundle id", "com.gor903.hypnoticrings" in bundles, bundles)
 check("tracking framework linked", "AppTrackingTransparency.framework" in project, "")
