@@ -81,6 +81,8 @@ ios() {
   assert_log_clean "$LOG_DIR/export-ios.log" || code=1
   if [ "$code" -ne 0 ]; then
     grep -n -E "error CS|Exception|CocoaPods|pod " "$LOG_DIR/export-ios.log" | head -40
+    grep -n -B40 -A5 "build target was unsupported" "$LOG_DIR/export-ios.log" | head -60
+    grep -n -i -E "switching platform|SwitchActiveBuildTarget|PlaybackEngines|iOSSupport|not installed" "$LOG_DIR/export-ios.log" | head -30
     return 1
   fi
   "$PROJECT_ROOT/tools/verify_ios_export.sh" "$BUILD_DIR/ios"

@@ -33,6 +33,8 @@ namespace HR.Editor
         {
             ProjectSetup.ApplyPlayerSettings();
             ProjectSetup.ApplyStripping();
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
+            PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
 
             EditorUserBuildSettings.development = false;
             EditorUserBuildSettings.allowDebugging = false;
