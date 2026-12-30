@@ -122,6 +122,7 @@ jobs:
           target="project:Unity-iPhone.xcodeproj"
           if grep -qE "^[[:space:]]*pod " Podfile 2>/dev/null; then
             pod install
+            sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;/IPHONEOS_DEPLOYMENT_TARGET = 15.0;/g' Pods/Pods.xcodeproj/project.pbxproj
             target="workspace:Unity-iPhone.xcworkspace"
           fi
           echo "XCODE_TARGET=$target" >> "$GITHUB_ENV"
